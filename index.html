@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masha Allah Travel & Tours</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --deep: #0A0E1A;
+    --deep2: #111827;
+    --deep3: #1a2235;
+    --cream: #F5EDD6;
+    --cream2: #EDE0C0;
+    --text: #D4C5A0;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── STARS BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, rgba(201,168,76,0.25) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 50% 10%, rgba(201,168,76,0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 80%, rgba(201,168,76,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 35%, rgba(201,168,76,0.25) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 90%, rgba(201,168,76,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 45%, rgba(201,168,76,0.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 70%, rgba(201,168,76,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 75%, rgba(201,168,76,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 15%, rgba(201,168,76,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,14,26,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo .crescent {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--deep);
+    background: var(--gold);
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 0 20px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      linear-gradient(160deg, #0A0E1A 0%, #111827 50%, #0d1420 100%);
+    z-index: 1;
+  }
+
+  /* Mosque silhouette SVG */
+  .mosque-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1200px;
+    opacity: 0.12;
+    z-index: 2;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 820px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.35);
+    padding: 8px 20px;
+    margin-bottom: 32px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 8px;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-subtitle-line {
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.35em;
+    font-size: 0.85rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 1s ease 0.35s both;
+  }
+
+  .hero-desc {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto 48px;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1s ease 0.65s both;
+  }
+
+  .btn-primary {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--deep);
+    background: var(--gold);
+    padding: 16px 40px;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+
+  .btn-primary:hover::after { transform: translateX(0); }
+
+  .btn-secondary {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.5);
+    padding: 16px 40px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeIn 1s ease 1.5s both;
+  }
+
+  .hero-scroll span {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ── DIVIDER ── */
+  .gold-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    opacity: 0.6;
+    letter-spacing: 0.5em;
+    padding: 16px 0;
+  }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .section-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .section-body {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--text);
+    max-width: 540px;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 120px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--deep2);
+    padding: 50px 40px;
+    border: 1px solid rgba(201,168,76,0.1);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-card:hover {
+    background: var(--deep3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .service-icon {
+    font-size: 2.4rem;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .service-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  .service-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+  }
+
+  .service-link:hover { border-color: var(--gold); }
+
+  /* ── HAJJ & UMRAH HIGHLIGHT ── */
+  .hajj-section {
+    padding: 0 60px 120px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .hajj-inner {
+    background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(10,14,26,0.6) 60%),
+                var(--deep2);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hajj-inner::before {
+    content: '☪';
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18rem;
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+  }
+
+  .hajj-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .hajj-feat {
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+  }
+
+  .hajj-feat-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .hajj-feat-text {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .stat-box {
+    text-align: center;
+    padding: 30px 20px;
+    border: 1px solid rgba(201,168,76,0.15);
+    background: rgba(0,0,0,0.2);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(212,197,160,0.6);
+  }
+
+  /* ── DESTINATIONS ── */
+  .destinations {
+    padding: 120px 60px;
+    background: var(--deep2);
+    position: relative;
+  }
+
+  .destinations::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);
+  }
+
+  .destinations-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .dest-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .dest-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .dest-card {
+    position: relative;
+    padding-top: 130%;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .dest-card:first-child {
+    grid-row: span 2;
+    padding-top: 0;
+    height: 100%;
+  }
+
+  .dest-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    transition: transform 0.6s ease;
+  }
+
+  .dest-card:first-child .dest-bg { font-size: 10rem; }
+
+  .dest-card:hover .dest-bg { transform: scale(1.08); }
+
+  .dest-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,14,26,0.95) 0%, rgba(10,14,26,0.3) 60%, transparent 100%);
+  }
+
+  .dest-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px;
+  }
+
+  .dest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .dest-card:first-child .dest-name { font-size: 2rem; }
+
+  .dest-country {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* Colored backgrounds for destination cards */
+  .d1 { background: linear-gradient(135deg, #1a1208, #2a1e08); }
+  .d2 { background: linear-gradient(135deg, #0a1208, #0d1a0f); }
+  .d3 { background: linear-gradient(135deg, #08100a, #0d1810); }
+  .d4 { background: linear-gradient(135deg, #100a08, #1a0e08); }
+  .d5 { background: linear-gradient(135deg, #080a10, #0a0e18); }
+  .d6 { background: linear-gradient(135deg, #10080a, #180d0f); }
+  .d7 { background: linear-gradient(135deg, #0a0810, #120a18); }
+
+  /* ── WHY US ── */
+  .why-us {
+    padding: 120px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .why-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .why-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: rgba(201,168,76,0.2);
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 50px;
+  }
+
+  .why-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .why-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .quote-box {
+    background: var(--deep2);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 60px;
+    position: relative;
+  }
+
+  .quote-box::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+
+  .quote-author {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 120px 60px;
+    background: var(--deep2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 60% at 30% 50%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+
+  .contact-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    position: relative;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    margin-top: 50px;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    font-size: 1.4rem;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+
+  .contact-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .contact-value {
+    font-size: 1rem;
+    color: var(--white);
+    line-height: 1.5;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 50px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+
+  .form-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--white);
+    padding: 14px 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-select option { background: var(--deep2); }
+
+  .form-textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--deep);
+    background: var(--gold);
+    border: none;
+    padding: 18px 40px;
+    cursor: pointer;
+    transition: background 0.3s;
+    align-self: flex-start;
+  }
+
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(0,0,0,0.5);
+    padding: 60px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+  }
+
+  .footer-brand h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .footer-brand p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(212,197,160,0.6);
+  }
+
+  .footer-col h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-col a {
+    font-size: 0.9rem;
+    color: rgba(212,197,160,0.6);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-top: 30px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: rgba(212,197,160,0.4);
+  }
+
+  .footer-crescent {
+    font-size: 1.5rem;
+    color: rgba(201,168,76,0.3);
+  }
+
+  /* ── LANGUAGE SWITCHER ── */
+  .lang-switcher {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .lang-btn {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(212,197,160,0.5);
+    background: none;
+    border: 1px solid transparent;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .lang-btn:hover, .lang-btn.active {
+    color: var(--gold);
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  /* ── SOCIAL ICONS ── */
+  .social-bar {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .social-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid rgba(201,168,76,0.25);
+    text-decoration: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    color: var(--text);
+  }
+  .social-btn.whatsapp { border-color: rgba(37,211,102,0.3); }
+  .social-btn.facebook { border-color: rgba(66,103,178,0.4); }
+  .social-btn:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); color: var(--gold); }
+  .social-btn.whatsapp:hover { background: rgba(37,211,102,0.08); border-color: rgba(37,211,102,0.6); color: #25D366; }
+  .social-btn.facebook:hover { background: rgba(66,103,178,0.1); border-color: rgba(66,103,178,0.6); color: #4267B2; }
+  .social-icon { font-size: 1.1rem; }
+
+  /* ── FLOATING WHATSAPP ── */
+  .wa-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .wa-toggle {
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    border: none;
+    transition: transform 0.3s;
+  }
+  .wa-toggle:hover { transform: scale(1.1); }
+  .wa-options {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  .wa-options.open { display: flex; }
+  .wa-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--deep2);
+    border: 1px solid rgba(37,211,102,0.3);
+    padding: 10px 16px;
+    text-decoration: none;
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+    white-space: nowrap;
+    border-radius: 2px;
+  }
+  .wa-option:hover { background: rgba(37,211,102,0.15); border-color: #25D366; }
+  .wa-num-label { font-size: 0.7rem; color: rgba(37,211,102,0.7); display: block; }
+
+  /* ── RTL for Dari/Pashto ── */
+  body.rtl { direction: rtl; text-align: right; }
+  body.rtl .nav-logo { flex-direction: row-reverse; }
+  body.rtl .contact-item { flex-direction: row-reverse; }
+  body.rtl .why-item { flex-direction: row-reverse; }
+  body.rtl .social-bar { flex-direction: row-reverse; }
+  body.rtl .hero-buttons { flex-direction: row-reverse; }
+  body.rtl .quote-box::before { left: auto; right: 40px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.6; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 20px 30px; }
+    .nav-links { display: none; }
+    .services, .hajj-section, .why-us, .why-us { padding: 80px 30px; }
+    .destinations { padding: 80px 30px; }
+    .contact { padding: 80px 30px; }
+    footer { padding: 60px 30px; }
+    .services-header { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .hajj-inner { grid-template-columns: 1fr; padding: 50px; gap: 50px; }
+    .dest-grid { grid-template-columns: 1fr 1fr; }
+    .dest-card:first-child { grid-row: span 1; padding-top: 130%; }
+    .why-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .dest-grid { grid-template-columns: 1fr; }
+    .hajj-features { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.8rem; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="crescent">☪</span>
+    Masha Allah Travel
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services" data-en="Services" data-fa="خدمات" data-ps="خدمتونه">Services</a></li>
+    <li><a href="#destinations" data-en="Destinations" data-fa="مقاصد" data-ps="منزلونه">Destinations</a></li>
+    <li><a href="#about" data-en="About" data-fa="درباره ما" data-ps="زموږ په اړه">About</a></li>
+    <li><a href="#contact" data-en="Contact" data-fa="تماس" data-ps="اړیکه">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('fa')">دری</button>
+      <button class="lang-btn" onclick="setLang('ps')">پښتو</button>
+    </div>
+    <a href="#contact" class="nav-cta" data-en="Book Now" data-fa="رزرو کنید" data-ps="اوس بک کړئ">Book Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Mosque silhouette -->
+  <svg class="mosque-silhouette" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg" fill="rgba(201,168,76,1)">
+    <!-- Main dome -->
+    <ellipse cx="600" cy="200" rx="120" ry="110"/>
+    <rect x="480" y="200" width="240" height="200"/>
+    <!-- Left minaret -->
+    <rect x="320" y="120" width="30" height="280"/>
+    <polygon points="320,120 335,60 350,120"/>
+    <!-- Right minaret -->
+    <rect x="850" y="120" width="30" height="280"/>
+    <polygon points="850,120 865,60 880,120"/>
+    <!-- Small side dome left -->
+    <ellipse cx="390" cy="250" rx="60" ry="55"/>
+    <rect x="330" y="250" width="120" height="150"/>
+    <!-- Small side dome right -->
+    <ellipse cx="810" cy="250" rx="60" ry="55"/>
+    <rect x="750" y="250" width="120" height="150"/>
+    <!-- Base -->
+    <rect x="200" y="390" width="800" height="20"/>
+    <!-- Arch details -->
+    <ellipse cx="600" cy="285" rx="35" ry="45" fill="rgba(10,14,26,0.5)"/>
+    <ellipse cx="390" cy="305" rx="22" ry="32" fill="rgba(10,14,26,0.5)"/>
+    <ellipse cx="810" cy="305" rx="22" ry="32" fill="rgba(10,14,26,0.5)"/>
+    <!-- Crescent on main dome -->
+    <text x="588" y="105" font-size="28" fill="rgba(201,168,76,1)">☪</text>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge" data-en="Est. Kabul, Afghanistan · Licensed Travel Agency" data-fa="کابل، افغانستان · آژانس مسافرتی مجاز" data-ps="کابل، افغانستان · مجاز سفري اداره">Est. Kabul, Afghanistan · Licensed Travel Agency</div>
+    <h1 class="hero-title">Masha <span>Allah</span><br>Travel & Tours</h1>
+    <p class="hero-subtitle-line">✦ &nbsp; Journey Blessed by Faith &nbsp; ✦</p>
+    <p class="hero-desc">
+      <span data-en="Your trusted partner for Hajj, Umrah, and world-class travel from the heart of Kabul. We guide you every step of your sacred and leisure journeys." data-fa="شریک مطمئن شما برای حج، عمره و سفرهای بین‌المللی از قلب کابل. ما در هر قدم سفر مقدس و تفریحی شما همراه شما هستیم." data-ps="ستاسو د باوري ملګري د حج، عمرې او نړیوالو سفرونو لپاره د کابل له زړه نه. موږ ستاسو د سپیڅلي او تفریحي سفر هر ګام کې ستاسو سره یو.">Your trusted partner for Hajj, Umrah, and world-class travel from the heart of Kabul. We guide you every step of your sacred and leisure journeys.</span>
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary" data-en="Plan Your Journey" data-fa="سفر خود را برنامه‌ریزی کنید" data-ps="خپل سفر پلان کړئ">Plan Your Journey</a>
+      <a href="#services" class="btn-secondary" data-en="Our Services" data-fa="خدمات ما" data-ps="زموږ خدمتونه">Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="gold-divider"></div>
+<div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+<div class="gold-divider"></div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Tailored Travel<br><em>Experiences</em></h2>
+    </div>
+    <p class="section-body">
+      From sacred pilgrimages to international leisure travel, we craft every journey with care, expertise, and devotion — ensuring your trip is seamless, safe, and unforgettable.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🕋</span>
+      <h3 class="service-title">Hajj Packages</h3>
+      <p class="service-desc">Complete guided Hajj packages including visa processing, transportation, accommodation in Makkah & Madinah, and expert religious guidance throughout.</p>
+      <a href="#contact" class="service-link">Inquire Now →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🌙</span>
+      <h3 class="service-title">Umrah Packages</h3>
+      <p class="service-desc">All-inclusive Umrah packages for individuals, families, and groups. Choose your dates, duration, and hotel category — we handle everything else.</p>
+      <a href="#contact" class="service-link">Inquire Now →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">✈️</span>
+      <h3 class="service-title">International Flights</h3>
+      <p class="service-desc">Competitive airfare booking to destinations worldwide. Business, economy, and group bookings with multiple airline options tailored to your budget.</p>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🏨</span>
+      <h3 class="service-title">Hotel Reservations</h3>
+      <p class="service-desc">Hand-picked hotels worldwide from budget to luxury. Special rates and curated selections near the Haram for pilgrims and premium resorts for leisure travelers.</p>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">📋</span>
+      <h3 class="service-title">Visa Assistance</h3>
+      <p class="service-desc">Professional visa application support for Saudi Arabia, UAE, Turkey, Europe, and more. We handle documentation, applications, and follow-ups on your behalf.</p>
+      <a href="#contact" class="service-link">Learn More →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🚌</span>
+      <h3 class="service-title">Group & Tour Packages</h3>
+      <p class="service-desc">Organized group travel to Turkey, UAE, Malaysia, and beyond. Guided cultural tours with accommodation, transport, and experienced local guides included.</p>
+      <a href="#contact" class="service-link">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HAJJ HIGHLIGHT -->
+<section id="about">
+  <div class="gold-divider"></div>
+  <div class="hajj-section">
+    <div class="hajj-inner reveal">
+      <div>
+        <p class="section-label">Pilgrimage Specialists</p>
+        <h2 class="section-title">Hajj & Umrah<br><em>with Peace of Mind</em></h2>
+        <p class="section-body">
+          As one of Kabul's trusted travel agencies, we have guided thousands of Afghan pilgrims on their sacred journeys to the Holy Land. Our team handles every detail so you can focus entirely on your worship.
+        </p>
+        <div class="hajj-features">
+          <div class="hajj-feat">
+            <p class="hajj-feat-title">5-Star Hotels</p>
+            <p class="hajj-feat-text">Accommodation steps from the Haram</p>
+          </div>
+          <div class="hajj-feat">
+            <p class="hajj-feat-title">Guided Ziyarat</p>
+            <p class="hajj-feat-text">Expert religious & historical tours</p>
+          </div>
+          <div class="hajj-feat">
+            <p class="hajj-feat-title">Full Visa Support</p>
+            <p class="hajj-feat-text">Hassle-free Saudi visa processing</p>
+          </div>
+          <div class="hajj-feat">
+            <p class="hajj-feat-title">24/7 Support</p>
+            <p class="hajj-feat-text">We are with you every step</p>
+          </div>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box reveal">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Pilgrims Served</div>
+        </div>
+        <div class="stat-box reveal">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-box reveal">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Destinations</div>
+        </div>
+        <div class="stat-box reveal">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="destinations-inner">
+    <div class="dest-header reveal">
+      <p class="section-label">Popular Destinations</p>
+      <h2 class="section-title">Where Will Your<br><em>Journey Take You?</em></h2>
+    </div>
+
+    <div class="dest-grid">
+      <div class="dest-card d1 reveal">
+        <div class="dest-bg">🕌</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-name">Makkah & Madinah</div>
+          <div class="dest-country">Saudi Arabia</div>
+        </div>
+      </div>
+      <div class="dest-card d2 reveal">
+        <div class="dest-bg">🌉</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-name">Istanbul</div>
+          <div class="dest-country">Turkey</div>
+        </div>
+      </div>
+      <div class="dest-card d3 reveal">
+        <div class="dest-bg">🏙️</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-name">Dubai</div>
+          <div class="dest-country">United Arab Emirates</div>
+        </div>
+      </div>
+      <div class="dest-card d4 reveal">
+        <div class="dest-bg">🌴</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-name">Kuala Lumpur</div>
+          <div class="dest-country">Malaysia</div>
+        </div>
+      </div>
+      <div class="dest-card d5 reveal">
+        <div class="dest-bg">🏛️</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-name">London</div>
+          <div class="dest-country">United Kingdom</div>
+        </div>
+      </div>
+      <div class="dest-card d6 reveal">
+        <div class="dest-bg">🗺️</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-name">Tehran</div>
+          <div class="dest-country">Iran</div>
+        </div>
+      </div>
+      <div class="dest-card d7 reveal">
+        <div class="dest-bg">✈️</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-name">More Destinations</div>
+          <div class="dest-country">Ask Us Anything</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+  <div class="reveal">
+    <p class="section-label">Why Choose Us</p>
+    <h2 class="section-title">Travel With <em>Confidence</em></h2>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-list">
+      <div class="why-item reveal">
+        <div class="why-num">01</div>
+        <div>
+          <h3 class="why-title">Licensed & Trusted Agency</h3>
+          <p class="why-text">Fully licensed and registered in Afghanistan, we operate with full transparency. Your trust and safety are the foundation of everything we do.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-num">02</div>
+        <div>
+          <h3 class="why-title">End-to-End Service</h3>
+          <p class="why-text">From visa application to return flight, we manage every detail. No hidden fees, no surprises — just seamless, professional travel coordination.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-num">03</div>
+        <div>
+          <h3 class="why-title">Dedicated Support</h3>
+          <p class="why-text">Our team is available before, during, and after your trip. Traveling abroad means you need a partner you can always reach — and we are always there.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-num">04</div>
+        <div>
+          <h3 class="why-title">Competitive Pricing</h3>
+          <p class="why-text">We work with airlines and hotels to secure the best rates. Premium quality service at prices accessible to Afghan families and individuals.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-box reveal">
+      <p class="quote-text">"Every journey begins with a single step of faith. We are honored to walk that path alongside every traveler who trusts us."</p>
+      <p class="quote-author">— Masha Allah Travel & Tours, Kabul</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="section-label reveal">Get In Touch</p>
+      <h2 class="section-title reveal">Start Your<br><em>Journey Today</em></h2>
+
+      <div class="contact-details">
+        <div class="contact-item reveal">
+          <div class="contact-icon">📍</div>
+          <div>
+            <p class="contact-label">Office Address</p>
+            <p class="contact-value">Samiullah Sabari Tower<br>Kabul, Afghanistan 100106</p>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">📞</div>
+          <div>
+            <p class="contact-label">Phone / WhatsApp</p>
+            <p class="contact-value">+93 777 030 282<br>+93 744 966 982</p>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">📧</div>
+          <div>
+            <p class="contact-label">Email</p>
+            <p class="contact-value">MashaAllah_travels@yahoo.com</p>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <p class="contact-label" data-en="Working Hours" data-fa="ساعات کاری" data-ps="د کار وخت">Working Hours</p>
+            <p class="contact-value" data-en="Saturday – Thursday: 8:00 AM – 6:00 PM<br>Friday: Closed" data-fa="شنبه تا پنجشنبه: ۸ صبح – ۶ عصر<br>جمعه: تعطیل" data-ps="شنبه تر پنجشنبه: ۸ سهار – ۶ مازدیګر<br>جمعه: بند">Saturday – Thursday: 8:00 AM – 6:00 PM<br>Friday: Closed</p>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon" style="color:#25D366;border-color:rgba(37,211,102,0.3);">💬</div>
+          <div>
+            <p class="contact-label" style="color:#25D366;" data-en="WhatsApp" data-fa="واتساپ" data-ps="واټساپ">WhatsApp</p>
+            <div class="social-bar">
+              <a href="https://wa.me/93777030282" target="_blank" class="social-btn whatsapp"><span class="social-icon">💬</span> +93 777 030 282</a>
+              <a href="https://wa.me/93744966982" target="_blank" class="social-btn whatsapp"><span class="social-icon">💬</span> +93 744 966 982</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon" style="color:#4267B2;border-color:rgba(66,103,178,0.4);">📘</div>
+          <div>
+            <p class="contact-label" style="color:#4267B2;" data-en="Facebook" data-fa="فیسبوک" data-ps="فیسبوک">Facebook</p>
+            <div class="social-bar">
+              <a href="https://www.facebook.com/share/1VSVr75cYj/?mibextid=wwXIfr" target="_blank" class="social-btn facebook"><span class="social-icon">📘</span> <span data-en="Follow Us on Facebook" data-fa="ما را در فیسبوک دنبال کنید" data-ps="زموږ پر فیسبوک کې موږ تعقیب کړئ">Follow Us on Facebook</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-label reveal">Send an Inquiry</p>
+      <h3 class="section-title reveal" style="font-size:1.8rem;">We'll Get Back<br><em>to You Promptly</em></h3>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-input" placeholder="+93...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Interested In</label>
+          <select class="form-select">
+            <option value="">Select a service...</option>
+            <option>Hajj Package</option>
+            <option>Umrah Package</option>
+            <option>International Flights</option>
+            <option>Hotel Reservation</option>
+            <option>Visa Assistance</option>
+            <option>Group Tour Package</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Destination</label>
+          <input type="text" class="form-input" placeholder="Where do you want to go?">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us about your travel plans, number of travelers, dates, etc."></textarea>
+        </div>
+        <button class="form-submit" onclick="alert('شکریه! Your inquiry has been received. We will contact you shortly. بسیار ممنون!')">Send Inquiry ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>☪ Masha Allah Travel & Tours</h3>
+      <p>Your trusted travel partner in Kabul, Afghanistan. Specializing in Hajj, Umrah, and international travel services since our founding. Every journey is a blessing.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Hajj Packages</a></li>
+        <li><a href="#services">Umrah Packages</a></li>
+        <li><a href="#services">Flights</a></li>
+        <li><a href="#services">Hotels</a></li>
+        <li><a href="#services">Visa Assistance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="#destinations">Saudi Arabia</a></li>
+        <li><a href="#destinations">Turkey</a></li>
+        <li><a href="#destinations">UAE</a></li>
+        <li><a href="#destinations">Malaysia</a></li>
+        <li><a href="#destinations">More...</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#contact">Sabari Tower, Kabul</a></li>
+        <li><a href="tel:+93777030282">+93 777 030 282</a></li>
+        <li><a href="tel:+93744966982">+93 744 966 982</a></li>
+        <li><a href="mailto:MashaAllah_travels@yahoo.com">MashaAllah_travels@yahoo.com</a></li>
+        <li><a href="https://wa.me/93777030282" target="_blank">WhatsApp (+777)</a></li>
+        <li><a href="https://wa.me/93744966982" target="_blank">WhatsApp (+744)</a></li>
+        <li><a href="https://www.facebook.com/share/1VSVr75cYj/?mibextid=wwXIfr" target="_blank">Facebook Page</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Masha Allah Travel & Tours. All rights reserved. Kabul, Afghanistan.</p>
+    <span class="footer-crescent">☪</span>
+    <p>Designed with faith & care.</p>
+  </div>
+</footer>
+
+<script>
+
+  // Language switcher
+  const translations = {
+    en: { dir: 'ltr',
+      'section-what-we-offer': 'What We Offer',
+      'section-tailored': 'Tailored Travel',
+      'section-experiences': 'Experiences',
+      'hajj-title': 'Hajj & Umrah',
+      'hajj-sub': 'with Peace of Mind',
+      'why-label': 'Why Choose Us',
+      'why-title': 'Travel With',
+      'why-em': 'Confidence',
+      'contact-label': 'Get In Touch',
+      'contact-title': 'Start Your',
+      'contact-sub': 'Journey Today',
+      'inquiry-label': 'Send an Inquiry',
+      'inquiry-title': "We'll Get Back",
+      'inquiry-sub': 'to You Promptly',
+    },
+    fa: { dir: 'rtl',
+      'section-what-we-offer': 'خدمات ما',
+      'section-tailored': 'تجربه‌های سفر',
+      'section-experiences': 'سفارشی‌شده',
+      'hajj-title': 'حج و عمره',
+      'hajj-sub': 'با خیال راحت',
+      'why-label': 'چرا ما را انتخاب کنید',
+      'why-title': 'با اطمینان',
+      'why-em': 'سفر کنید',
+      'contact-label': 'با ما تماس بگیرید',
+      'contact-title': 'سفر خود را',
+      'contact-sub': 'امروز شروع کنید',
+      'inquiry-label': 'ارسال استعلام',
+      'inquiry-title': 'به زودی',
+      'inquiry-sub': 'پاسخ می‌دهیم',
+    },
+    ps: { dir: 'rtl',
+      'section-what-we-offer': 'زموږ خدمتونه',
+      'section-tailored': 'د سفر تجربې',
+      'section-experiences': 'ستاسو لپاره',
+      'hajj-title': 'حج او عمره',
+      'hajj-sub': 'د آرامۍ سره',
+      'why-label': 'ولې موږ وټاکئ',
+      'why-title': 'د باور سره',
+      'why-em': 'سفر وکړئ',
+      'contact-label': 'موږ سره اړیکه ونیسئ',
+      'contact-title': 'خپل سفر',
+      'contact-sub': 'نن پیل کړئ',
+      'inquiry-label': 'پوښتنه واستوئ',
+      'inquiry-title': 'ژر به',
+      'inquiry-sub': 'ځواب درکوو',
+    }
+  };
+
+  function setLang(lang) {
+    const t = translations[lang];
+    // Toggle RTL
+    if (t.dir === 'rtl') { document.body.classList.add('rtl'); document.documentElement.setAttribute('dir','rtl'); }
+    else { document.body.classList.remove('rtl'); document.documentElement.setAttribute('dir','ltr'); }
+    // Update all data-tagged elements
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+      const val = el.getAttribute('data-' + lang);
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = val;
+      else el.innerHTML = val;
+    });
+    // Active button
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(10,14,26,0.97)';
+      nav.style.boxShadow = '0 2px 30px rgba(0,0,0,0.5)';
+    } else {
+      nav.style.background = '';
+      nav.style.boxShadow = '';
+    }
+  });
+</script>
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <div class="wa-options" id="waOptions">
+    <a href="https://wa.me/93777030282" target="_blank" class="wa-option">
+      <span>💬</span>
+      <div><span class="wa-num-label">Number 1</span>+93 777 030 282</div>
+    </a>
+    <a href="https://wa.me/93744966982" target="_blank" class="wa-option">
+      <span>💬</span>
+      <div><span class="wa-num-label">Number 2</span>+93 744 966 982</div>
+    </a>
+  </div>
+  <button class="wa-toggle" onclick="document.getElementById('waOptions').classList.toggle('open')">💬</button>
+</div>
+
+</body>
+</html>
